@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#059669">
+  <title>StudentInfo — Student Information System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+      <p class="eyebrow">CAMPUS ADMINISTRATION</p>
+      <h1>Welcome to <span>StudentInfo</span></h1>
+      <p class="muted">Sign in to manage student records, academics and campus activity.</p>
+      <form id="loginForm">
+        <label>Email address</label>
+        <div class="input-icon"><i class="fa-regular fa-envelope"></i><input id="loginEmail" type="email" value="admin@studentinfo.edu" required></div>
+        <label>Password</label>
+        <div class="input-icon"><i class="fa-solid fa-lock"></i><input id="loginPassword" type="password" value="admin123" required></div>
+        <button class="btn primary full" type="submit">Sign in <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+      <p class="login-hint"><i class="fa-solid fa-circle-info"></i> Demo access: admin@studentinfo.edu / admin123</p>
+    </div>
+    <div class="login-side">
+      <div class="login-side-content">
+        <span class="pill-light">STUDENT INFORMATION SYSTEM</span>
+        <h2>Every student story, <br>in one organized place.</h2>
+        <p>A simple, focused workspace for managing student profiles, academic progress, attendance and more.</p>
+        <div class="login-stat-row"><div><strong>360°</strong><small>Student view</small></div><div><strong>8</strong><small>Management modules</small></div><div><strong>100%</strong><small>Responsive UI</small></div></div>
+      </div>
+      <div class="login-decoration"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark small"><i class="fa-solid fa-graduation-cap"></i></div><div><b>StudentInfo</b><small>Campus workspace</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-links">
+        <button class="nav-link active" data-page="dashboard"><i class="fa-solid fa-grid-2"></i>Dashboard</button>
+        <button class="nav-link" data-page="students"><i class="fa-solid fa-users"></i>Students</button>
+        <button class="nav-link" data-page="register"><i class="fa-solid fa-user-plus"></i>Register student</button>
+        <button class="nav-link" data-page="academics"><i class="fa-solid fa-book-open"></i>Academic records</button>
+        <button class="nav-link" data-page="attendance"><i class="fa-regular fa-calendar-check"></i>Attendance</button>
+        <button class="nav-link" data-page="fees"><i class="fa-solid fa-wallet"></i>Fee management</button>
+        <button class="nav-link" data-page="documents"><i class="fa-regular fa-folder-open"></i>Documents</button>
+        <button class="nav-link" data-page="reports"><i class="fa-solid fa-chart-pie"></i>Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon"><i class="fa-regular fa-lightbulb"></i></div><b>Quick tip</b><p>Keep student records up to date for accurate reports.</p></div>
+        <button class="nav-link logout" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i>Sign out</button>
+        <div class="sidebar-foot">StudentInfo <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-btn mobile-menu" id="menuBtn"><i class="fa-solid fa-bars"></i></button><div><div class="breadcrumb">Workspace <i class="fa-solid fa-chevron-right"></i> <b id="crumb">Dashboard</b></div><h2 id="pageTitle">Dashboard overview</h2></div></div>
+        <div class="topbar-actions"><div class="today-chip"><i class="fa-regular fa-calendar"></i><span id="todayText"></span></div><button class="icon-btn" id="themeBtn" title="Toggle dark mode"><i class="fa-regular fa-moon"></i></button><div class="profile-mini"><div class="avatar">AD</div><div><b>Admin</b><small>Administrator</small></div></div></div>
+      </header>
+      <div class="page-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row"><div><p class="eyebrow">OVERVIEW</p><h1>Good day, Admin <span class="wave">✦</span></h1><p class="muted">Here’s what’s happening across your campus today.</p></div><button class="btn primary" data-go="register"><i class="fa-solid fa-plus"></i> Add new student</button></div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon mint"><i class="fa-solid fa-users"></i></span></div><strong id="statStudents">0</strong><small><span class="trend"><i class="fa-solid fa-arrow-up"></i> Active records</span></small></div>
+            <div class="stat-card"><div class="stat-top"><span>Active students</span><span class="stat-icon blue"><i class="fa-solid fa-user-check"></i></span></div><strong id="statActive">0</strong><small>Currently enrolled</small></div>
+            <div class="stat-card"><div class="stat-top"><span>Attendance today</span><span class="stat-icon purple"><i class="fa-regular fa-calendar-check"></i></span></div><strong id="statAttendance">—</strong><small>Based on marked records</small></div>
+            <div class="stat-card"><div class="stat-top"><span>Fees collected</span><span class="stat-icon amber"><i class="fa-solid fa-indian-rupee-sign"></i></span></div><strong id="statFees">₹0</strong><small>Paid fee records</small></div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-head"><div><h3>Enrollment overview</h3><p class="muted">Student distribution by department</p></div><span class="tag">Current data</span></div>
+              <div id="departmentChart" class="bar-chart"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div><h3>Quick actions</h3><p class="muted">Common tasks in one click</p></div></div>
+              <div class="quick-actions">
+                <button data-go="register"><span class="quick-icon mint"><i class="fa-solid fa-user-plus"></i></span><span><b>Register student</b><small>Create a student profile</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                <button data-go="attendance"><span class="quick-icon blue"><i class="fa-regular fa-calendar-check"></i></span><span><b>Mark attendance</b><small>Update daily attendance</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                <button data-go="fees"><span class="quick-icon amber"><i class="fa-solid fa-wallet"></i></span><span><b>Record a payment</b><small>Manage student fee status</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                <button data-go="reports"><span class="quick-icon purple"><i class="fa-solid fa-file-export"></i></span><span><b>Export reports</b><small>Download data as CSV</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h3>Recently added students</h3><p class="muted">Latest student registrations</p></div><button class="text-btn" data-go="students">View all <i class="fa-solid fa-arrow-right"></i></button></div>
+            <div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Department</th><th>Year</th><th>Status</th><th></th></tr></thead><tbody id="recentStudents"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-students">
+          <div class="section-intro"><div><p class="eyebrow">DIRECTORY</p><h1>Student directory</h1><p class="muted">Search, filter and manage all student profiles.</p></div><button class="btn primary" data-go="register"><i class="fa-solid fa-plus"></i> Add student</button></div>
+          <div class="panel">
+            <div class="toolbar"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="studentSearch" placeholder="Search name, ID or email..."></div><select id="departmentFilter"><option value="">All departments</option><option>Computer Science</option><option>Business Administration</option><option>Electronics</option><option>Mechanical</option><option>Information Technology</option></select><select id="statusFilter"><option value="">All statuses</option><option>Active</option><option>Inactive</option><option>Graduated</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Department</th><th>Year</th><th>Contact</th><th>Status</th><th>Actions</th></tr></thead><tbody id="studentsTable"></tbody></table></div>
+            <div class="table-foot"><span id="studentCount">0 students</span><button class="text-btn" id="exportStudents"><i class="fa-solid fa-download"></i> Export CSV</button></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-register">
+          <div class="section-intro"><div><p class="eyebrow">ENROLLMENT</p><h1 id="registerHeading">Register a student</h1><p class="muted">Add personal, contact and academic information.</p></div></div>
+          <div class="panel form-panel">
+            <div class="stepper"><div class="step active" data-step="1"><span>1</span><b>Personal details</b></div><div class="step-line"></div><div class="step" data-step="2"><span>2</span><b>Academic details</b></div><div class="step-line"></div><div class="step" data-step="3"><span>3</span><b>Guardian & address</b></div></div>
+            <form id="studentForm">
+              <input type="hidden" id="editStudentId">
+              <div class="form-step active" data-form-step="1"><h3>Personal information</h3><p class="muted">Start with the student's basic details.</p><div class="form-grid">
+                <div class="field"><label>Full name *</label><input id="fullName" required placeholder="e.g. Ananya Kumar"></div>
+                <div class="field"><label>Date of birth</label><input id="dob" type="date"></div>
+                <div class="field"><label>Gender</label><select id="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></div>
+                <div class="field"><label>Nationality</label><input id="nationality" value="Indian"></div>
+                <div class="field"><label>Blood group</label><select id="bloodGroup"><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+                <div class="field"><label>Contact number *</label><input id="contact" type="tel" required pattern="[0-9+() -]{8,18}" placeholder="+91 98765 43210"></div>
+                <div class="field full-field"><label>Email address</label><input id="email" type="email" placeholder="student@example.com"></div>
+              </div></div>
+              <div class="form-step" data-form-step="2"><h3>Academic information</h3><p class="muted">Enter enrollment and course details.</p><div class="form-grid">
+                <div class="field"><label>Student ID</label><input id="studentCode" placeholder="Auto-generated if blank"></div>
+                <div class="field"><label>Department *</label><select id="department" required><option value="">Choose department</option><option>Computer Science</option><option>Business Administration</option><option>Electronics</option><option>Mechanical</option><option>Information Technology</option></select></div>
+                <div class="field"><label>Year / Semester</label><select id="year"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+                <div class="field"><label>Enrollment date</label><input id="enrollmentDate" type="date"></div>
+                <div class="field"><label>Academic status</label><select id="academicStatus"><option>Active</option><option>Inactive</option><option>Graduated</option></select></div>
+                <div class="field"><label>GPA / CGPA</label><input id="gpa" type="number" min="0" max="10" step="0.01" placeholder="e.g. 8.25"></div>
+              </div></div>
+              <div class="form-step" data-form-step="3"><h3>Address & guardian information</h3><p class="muted">Add optional contact details for the parent or guardian.</p><div class="form-grid">
+                <div class="field full-field"><label>Permanent address</label><textarea id="permanentAddress" rows="2" placeholder="House, street, area"></textarea></div>
+                <div class="field full-field"><label>Current address</label><textarea id="currentAddress" rows="2" placeholder="Current residential address"></textarea></div>
+                <div class="field"><label>City & state</label><input id="cityState" placeholder="Trichy, Tamil Nadu"></div>
+                <div class="field"><label>PIN code</label><input id="pinCode" inputmode="numeric" placeholder="620001"></div>
+                <div class="field"><label>Father's name</label><input id="fatherName"></div>
+                <div class="field"><label>Mother's name</label><input id="motherName"></div>
+                <div class="field"><label>Guardian contact</label><input id="guardianContact" type="tel"></div>
+                <div class="field"><label>Guardian email</label><input id="guardianEmail" type="email"></div>
+                <div class="field"><label>Relation</label><input id="guardianRelation" placeholder="Parent / Guardian"></div>
+              </div></div>
+              <div class="form-actions"><button type="button" class="btn secondary" id="prevStep" disabled>Back</button><span class="muted" id="stepLabel">Step 1 of 3</span><button type="button" class="btn primary" id="nextStep">Continue <i class="fa-solid fa-arrow-right"></i></button><button type="submit" class="btn primary hidden" id="saveStudent">Save student <i class="fa-solid fa-check"></i></button></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="page" id="page-academics">
+          <div class="section-intro"><div><p class="eyebrow">ACADEMICS</p><h1>Academic records</h1><p class="muted">Maintain grades, credits and semester history.</p></div></div>
+          <div class="panel compact-panel"><form id="academicForm" class="inline-form"><div class="field"><label>Student</label><select id="academicStudent" required></select></div><div class="field"><label>Subject</label><input id="subject" required placeholder="Database Management"></div><div class="field"><label>Grade</label><select id="grade"><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select></div><div class="field"><label>Credits</label><input id="credits" type="number" min="1" max="10" value="3" required></div><div class="field"><label>Semester</label><select id="semester"><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select></div><button class="btn primary" type="submit"><i class="fa-solid fa-plus"></i> Add record</button></form></div>
+          <div class="panel"><div class="panel-head"><div><h3>Grade history</h3><p class="muted">All recorded subject results</p></div></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Subject</th><th>Grade</th><th>Credits</th><th>Semester</th><th></th></tr></thead><tbody id="academicTable"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-attendance">
+          <div class="section-intro"><div><p class="eyebrow">DAILY TRACKING</p><h1>Attendance records</h1><p class="muted">Record attendance for a student and review recent entries.</p></div></div>
+          <div class="panel compact-panel"><form id="attendanceForm" class="inline-form"><div class="field"><label>Student</label><select id="attendanceStudent" required></select></div><div class="field"><label>Date</label><input id="attendanceDate" type="date" required></div><div class="field"><label>Course / Subject</label><input id="attendanceCourse" placeholder="General" value="General"></div><div class="field"><label>Status</label><select id="attendanceStatus"><option>Present</option><option>Absent</option><option>Late</option></select></div><button class="btn primary" type="submit"><i class="fa-solid fa-check"></i> Save attendance</button></form></div>
+          <div class="stats-grid mini-stats"><div class="stat-card"><span>Present</span><strong id="presentCount">0</strong></div><div class="stat-card"><span>Absent</span><strong id="absentCount">0</strong></div><div class="stat-card"><span>Late</span><strong id="lateCount">0</strong></div></div>
+          <div class="panel"><div class="panel-head"><div><h3>Attendance history</h3><p class="muted">Most recent attendance records</p></div></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Date</th><th>Course</th><th>Status</th><th></th></tr></thead><tbody id="attendanceTable"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-fees">
+          <div class="section-intro"><div><p class="eyebrow">FINANCE</p><h1>Fee management</h1><p class="muted">Track fee payments, pending dues and payment dates.</p></div></div>
+          <div class="panel compact-panel"><form id="feeForm" class="inline-form"><div class="field"><label>Student</label><select id="feeStudent" required></select></div><div class="field"><label>Fee type</label><select id="feeType"><option>Tuition fee</option><option>Exam fee</option><option>Library fee</option><option>Transport fee</option><option>Other</option></select></div><div class="field"><label>Amount (₹)</label><input id="feeAmount" type="number" min="1" required placeholder="25000"></div><div class="field"><label>Due date</label><input id="feeDue" type="date"></div><div class="field"><label>Payment status</label><select id="feeStatus"><option>Paid</option><option>Pending</option></select></div><button class="btn primary" type="submit"><i class="fa-solid fa-plus"></i> Add fee</button></form></div>
+          <div class="panel"><div class="panel-head"><div><h3>Fee ledger</h3><p class="muted">Payment and due records</p></div><button class="text-btn" id="exportFees"><i class="fa-solid fa-download"></i> Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Fee type</th><th>Amount</th><th>Due date</th><th>Status</th><th>Action</th></tr></thead><tbody id="feesTable"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-documents">
+          <div class="section-intro"><div><p class="eyebrow">FILE CABINET</p><h1>Student documents</h1><p class="muted">Attach and manage student document references.</p></div></div>
+          <div class="panel compact-panel"><form id="documentForm" class="inline-form"><div class="field"><label>Student</label><select id="documentStudent" required></select></div><div class="field"><label>Document name</label><input id="documentName" required placeholder="Transfer certificate"></div><div class="field"><label>Choose file</label><input id="documentFile" type="file" required accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"></div><button class="btn primary" type="submit"><i class="fa-solid fa-cloud-arrow-up"></i> Add document</button></form><p class="helper-text"><i class="fa-solid fa-circle-info"></i> Demo note: file names and metadata are stored in this browser. Actual files are not uploaded to a server.</p></div>
+          <div class="panel"><div class="panel-head"><div><h3>Document library</h3><p class="muted">Student-linked files</p></div></div><div class="table-wrap"><table><thead><tr><th>Document</th><th>Student</th><th>File type</th><th>Upload date</th><th></th></tr></thead><tbody id="documentsTable"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="section-intro"><div><p class="eyebrow">INSIGHTS & EXPORTS</p><h1>Reports centre</h1><p class="muted">Review key information and download records for reporting.</p></div></div>
+          <div class="stats-grid"><div class="stat-card"><span>Total students</span><strong id="reportStudents">0</strong></div><div class="stat-card"><span>Academic records</span><strong id="reportAcademics">0</strong></div><div class="stat-card"><span>Attendance entries</span><strong id="reportAttendance">0</strong></div><div class="stat-card"><span>Pending fees</span><strong id="reportPending">₹0</strong></div></div>
+          <div class="report-grid">
+            <div class="panel"><div class="panel-head"><div><h3>Export student data</h3><p class="muted">Download the full student directory.</p></div><span class="report-icon mint"><i class="fa-solid fa-users"></i></span></div><button class="btn primary" id="reportStudentExport"><i class="fa-solid fa-file-csv"></i> Download students CSV</button></div>
+            <div class="panel"><div class="panel-head"><div><h3>Export academic data</h3><p class="muted">Download grades and semester records.</p></div><span class="report-icon blue"><i class="fa-solid fa-book"></i></span></div><button class="btn primary" id="reportAcademicExport"><i class="fa-solid fa-file-csv"></i> Download academics CSV</button></div>
+            <div class="panel"><div class="panel-head"><div><h3>Export attendance data</h3><p class="muted">Download attendance history.</p></div><span class="report-icon purple"><i class="fa-regular fa-calendar-check"></i></span></div><button class="btn primary" id="reportAttendanceExport"><i class="fa-solid fa-file-csv"></i> Download attendance CSV</button></div>
+            <div class="panel"><div class="panel-head"><div><h3>Export fee data</h3><p class="muted">Download fee ledger and payment status.</p></div><span class="report-icon amber"><i class="fa-solid fa-wallet"></i></span></div><button class="btn primary" id="reportFeeExport"><i class="fa-solid fa-file-csv"></i> Download fees CSV</button></div>
+          </div>
+          <div class="panel"><div class="panel-head"><div><h3>Department summary</h3><p class="muted">Student count by department</p></div></div><div id="reportDepartmentSummary" class="summary-list"></div></div>
+        </section>
+      </div>
+      <footer class="app-footer">© <span id="yearNow"></span> StudentInfo · Student Information System <span>Built for learning & demonstration</span></footer>
+    </main>
+  </div>
+  <div id="profileModal" class="modal-backdrop hidden"><div class="modal large-modal"><button class="modal-close" id="closeProfile"><i class="fa-solid fa-xmark"></i></button><div id="profileContent"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
